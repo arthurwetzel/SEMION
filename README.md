@@ -16,6 +16,9 @@ Stand: **MVP Woche 1** – Bedeutungs-Ledger, Konzeptmodell, Import, REST-API.
 ```bash
 docker compose up --build
 # API:  http://localhost:8000/docs
+
+cd frontend && npm install && npm run dev
+# Oberfläche: http://localhost:5173 (Konzeptliste, Konzeptpass mit Zeitreise, Import)
 ```
 
 Beispiel:
@@ -68,7 +71,7 @@ pytest
 
 ## Fahrplan MVP (6 Wochen)
 
-1. ✅ Ledger, Datenmodell, API, TBX/Excel-Import, Konzeptpass (API)
+1. ✅ Ledger, Datenmodell, API, TBX/Excel-Import, Konzeptpass (Oberfläche mit Zeitreise und Zeitachse)
 2. Contentpool (ContentItem, Variant, Unit), Dokument-Upload, Embeddings (BGE-M3), hybride Suche
 3. Antwortpfad mit Quellen (Mistral), Antwortquittung, Testset
 4. Antwortprüfung, `check_text`, Prüfsiegel
