@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tbx type="TBX-Core" style="dca" xml:lang="en" xmlns="urn:iso:std:iso:30042:ed-2">
+  <tbxHeader><fileDesc><sourceDesc><p>Demo v3</p></sourceDesc></fileDesc></tbxHeader>
+  <text><body>
+    <conceptEntry id="k1">
+      <langSec xml:lang="en"><termSec><term>pressure vessel</term><termNote type="administrativeStatus">preferredTerm-admn-sts</termNote></termSec></langSec>
+      <langSec xml:lang="es"><termSec><term>recipiente a presión</term></termSec></langSec>
+    </conceptEntry>
+  </body></text>
+</tbx>

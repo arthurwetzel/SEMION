@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<martif type="TBX-Basic" xml:lang="de">
+  <martifHeader><fileDesc><sourceDesc><p>Demo</p></sourceDesc></fileDesc></martifHeader>
+  <text><body>
+    <termEntry id="c1">
+      <descrip type="subjectField">Druckgeräte</descrip>
+      <langSet xml:lang="de">
+        <descrip type="definition">Ventil, das bei Überschreiten des zulässigen Drucks selbsttätig öffnet.</descrip>
+        <tig><term>Sicherheitsventil</term><termNote type="administrativeStatus">preferredTerm-admn-sts</termNote><termNote type="partOfSpeech">noun</termNote></tig>
+        <tig><term>Überdruckventil</term><termNote type="administrativeStatus">deprecatedTerm-admn-sts</termNote></tig>
+      </langSet>
+      <langSet xml:lang="en">
+        <tig><term>safety valve</term><termNote type="administrativeStatus">preferredTerm-admn-sts</termNote></tig>
+      </langSet>
+      <langSet xml:lang="it">
+        <tig><term>valvola di sicurezza</term></tig>
+      </langSet>
+    </termEntry>
+    <termEntry id="c2">
+      <langSet xml:lang="de"><tig><term>Wartungsintervall</term></tig></langSet>
+      <langSet xml:lang="fr"><ntig><termGrp><term>intervalle de maintenance</term></termGrp><termNote type="administrativeStatus">admittedTerm-admn-sts</termNote></ntig></langSet>
+    </termEntry>
+  </body></text>
+</martif>

@@ -1,0 +1,29 @@
+# Lokaler Betrieb und Demo-VM (IONOS). Produktion später auf Kubernetes.
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: semion
+      POSTGRES_PASSWORD: ${SEMION_DB_PASSWORD:-semion}
+      POSTGRES_DB: semion
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U semion"]
+      interval: 5s
+      retries: 10
+    ports:
+      - "127.0.0.1:5432:5432"
+
+  api:
+    build: ./backend
+    environment:
+      SEMION_DATABASE_URL: postgresql://semion:${SEMION_DB_PASSWORD:-semion}@db:5432/semion
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8000:8000"
+
+volumes:
+  pgdata:
