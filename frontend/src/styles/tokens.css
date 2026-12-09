@@ -1,0 +1,132 @@
+/* SEMION — generated from tokens.json */
+:root, [data-theme="light"] {
+  --surface: #f6f3ec; /* Seitenhintergrund. Text darauf: ink und ink-muted. */
+  --surface-raised: #ffffff; /* Karten, Eingabefelder, Menüs auf surface. Text darauf: ink und ink-muted. */
+  --surface-sunken: #ece7dc; /* Vertiefte Flächen, Tabellenkopf, Code-Blöcke. Text darauf: ink. */
+  --ink: #0e2a2d; /* Fließtext und Überschriften auf surface, surface-raised und surface-sunken. */
+  --ink-muted: #4a5f61; /* Sekundärtext, Beschriftungen, Metadaten auf surface und surface-raised. */
+  --deep: #0b2f33; /* Tiefe Markenfläche: Cover-Blöcke, Hero-Flächen, App-Icon-Grund. Text darauf: on-deep. */
+  --on-deep: #f6f3ec; /* Text und Logo auf deep. */
+  --brand: #0f5c5e; /* Primäre Markenfarbe: Buttons, Links, Auswahl, Fokus. Text darauf: on-brand. */
+  --on-brand: #ffffff; /* Text und Icons auf brand-Flächen. Im hellen Thema weiß, im dunklen Thema dunkel. */
+  --tint: #cde8e0; /* Sanfte Markenfläche für Hervorhebungen und Chips. Text darauf: ink. */
+  --signal: #f2a33a; /* Das Signal: Knoten im Logo, Markierungen, Zähler, Benachrichtigungen. Nie als Textfarbe. Text darauf: on-signal. */
+  --on-signal: #0e2a2d; /* Text auf signal-Flächen. */
+  --line: #d5cfc1; /* Haarlinien und Trenner. Trägt keine Bedeutung allein. */
+  --border-strong: #7f857a; /* Rahmen von Eingabefeldern und Steuerelementen, mindestens 3:1 auf surface. */
+  --focus-ring: #0f5c5e; /* Fokusring, 2px solid mit 2px Abstand, auf surface und surface-raised. */
+  --positive: #17694f; /* Erfolgs-Text auf surface. Immer mit Wort oder Icon, nie allein per Farbe. */
+  --warning: #7a4a00; /* Warn-Text auf surface. Immer mit Wort oder Icon. */
+  --negative: #a8322a; /* Fehler-Text auf surface. Immer mit Wort oder Icon. */
+  --shadow-card: 0 1px 2px rgba(11,47,51,0.08), 0 4px 12px rgba(11,47,51,0.06); /* Schwebende Karten und Menüs auf surface. Flache Karten tragen stattdessen eine Haarlinie in line. */
+}
+[data-theme="dark"] {
+  --surface: #0a1f22;
+  --surface-raised: #112d31;
+  --surface-sunken: #06161a;
+  --ink: #eef2ea;
+  --ink-muted: #a3b7b5;
+  --deep: #17474b;
+  --on-deep: #eef2ea;
+  --brand: #5cc8b8;
+  --on-brand: #06161a;
+  --tint: #245f5c;
+  --signal: #f2a33a;
+  --on-signal: #0e2a2d;
+  --line: #1f4044;
+  --border-strong: #5b7c7c;
+  --focus-ring: #5cc8b8;
+  --positive: #6fd0a0;
+  --warning: #f2c36b;
+  --negative: #ff9f94;
+  --shadow-card: 0 1px 2px rgba(0,0,0,0.5), 0 4px 12px rgba(0,0,0,0.35);
+}
+:root {
+  --space-1: 4px; /* Abstand zwischen Icon und Text. */
+  --space-2: 8px; /* Innenabstand von Chips, Lücke zwischen kleinen Elementen. */
+  --space-3: 12px; /* Innenabstand von Buttons und Eingabefeldern. */
+  --space-4: 16px; /* Kartenpolster, Standardlücke. */
+  --space-5: 24px; /* Abstand zwischen Gruppen. */
+  --space-6: 32px; /* Abschnittsabstand in Panels. */
+  --space-7: 48px; /* Rasterschritt des Covers, großer Abschnittsabstand. */
+  --space-8: 64px; /* Seitenränder und Hero-Abstände. */
+  --radius-sm: 4px; /* Chips, Tags, kleine Eingabeelemente. */
+  --radius-md: 8px; /* Buttons, Eingabefelder. */
+  --radius-lg: 16px; /* Karten, Panels, Blöcke im Cover. */
+  --radius-pill: 999px; /* Sprach-Chips, Statusmarken. */
+  --font-display: "Source Serif 4", Georgia, "Noto Serif", serif;
+  --font-sans: "IBM Plex Sans", "Noto Sans", "Noto Sans JP", "Noto Sans SC", "Noto Sans Arabic", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --text-display-xl: 600 64px/66px var(--font-display);
+  --text-display-l: 600 44px/48px var(--font-display);
+  --text-heading-1: 600 32px/38px var(--font-display);
+  --text-heading-2: 600 22px/28px var(--font-sans);
+  --text-body-l: 400 18px/28px var(--font-sans);
+  --text-body: 400 15px/24px var(--font-sans);
+  --text-caption: 400 13px/18px var(--font-sans);
+  --text-label: 600 12px/16px var(--font-sans);
+  --text-code: 400 13px/20px var(--font-mono);
+}
+.display-xl {
+  font-family: var(--font-display);
+  font-size: 64px;
+  line-height: 66px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.display-l {
+  font-family: var(--font-display);
+  font-size: 44px;
+  line-height: 48px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.heading-1 {
+  font-family: var(--font-display);
+  font-size: 32px;
+  line-height: 38px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.heading-2 {
+  font-family: var(--font-sans);
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.body-l {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 24px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.caption {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.label {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+.code {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
