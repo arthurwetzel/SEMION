@@ -17,8 +17,10 @@ Stand: **MVP Woche 1** – Bedeutungs-Ledger, Konzeptmodell, Import, REST-API.
 docker compose up --build
 # API:  http://localhost:8000/docs
 
+python scripts/seed_demo.py          # optional: Demodaten in sieben Sprachen
+
 cd frontend && npm install && npm run dev
-# Oberfläche: http://localhost:5173 (Konzeptliste, Konzeptpass mit Zeitreise, Import)
+# Oberfläche: http://localhost:5173
 ```
 
 Beispiel:
@@ -37,6 +39,23 @@ curl 'localhost:8000/lookup?text=Überdruckventil&target_lang=en'
 curl 'localhost:8000/concepts/SEM-000001?valid_at=2025-03-01T00:00:00Z'
 curl -F file=@termbank.tbx localhost:8000/import
 ```
+
+## Oberfläche
+
+React + TypeScript + Vite, gestaltet nach dem SEMION-Designsystem (`frontend/src/styles/tokens.css`, helles und dunkles Thema). Schriften liegen lokal im Bundle (kein Abruf bei Google Fonts).
+
+| Ansicht | Inhalt |
+|---|---|
+| **Fragen** | Frage in jeder Sprache, Antwortkarte mit Quellen, Sprach-Chips und Prüfsiegel. Nutzt `POST /ask`, sobald die Antwortschicht bereitsteht; bis dahin antwortet sie aus dem Konzeptkern (erkannte Konzepte, Definitionen mit Quelle, Benennungen in allen Sprachen). |
+| **Konzepte** | Suche über alle Sprachen, Konzeptpass mit Benennungen je Sprache, Definitionen, Relationen, Ledger-Verlauf und Zeitreise. |
+| **Kurator-Inbox** | Entwürfe aus Import und KI-Vorschlägen, Prüfhinweise, Freigabe mit Begründung, Tastatur (J/K, F, X, E). |
+| **Text prüfen** | Markiert verbotene und veraltete Benennungen und ersetzt sie durch die bevorzugte. Läuft vorerst im Browser über `/lookup`; ein Server-Endpunkt `check_text` soll das ablösen. |
+| **Import** | TBX, Excel, CSV per Drag-and-drop, als Entwurf oder freigegeben. |
+
+Dazu: Befehlspalette (⌘K / Strg+K), Ledger-Status, Akteur-Wechsel, RTL-fähige Benennungen, mobiles Layout.
+
+![Fragen](docs/screenshots/02-antwort-it.png)
+![Konzeptpass](docs/screenshots/04-konzeptpass.png)
 
 ## API (Woche 1)
 
