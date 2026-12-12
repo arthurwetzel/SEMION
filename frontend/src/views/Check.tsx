@@ -74,7 +74,7 @@ export function CheckView() {
         <div>
           <p className="eyebrow">Antwortprüfung</p>
           <h1 className="h1">Text prüfen</h1>
-          <p className="lead-s">Fügen Sie einen Text in beliebiger Sprache ein. SEMION markiert verbotene und veraltete Benennungen und schlägt die freigegebene vor.</p>
+          <p className="lead-s">Fügen Sie einen Text in beliebiger Sprache ein. SEMIOM markiert verbotene und veraltete Benennungen und schlägt die freigegebene vor.</p>
         </div>
       </header>
       <div className="check-grid">

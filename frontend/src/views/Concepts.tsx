@@ -17,13 +17,13 @@ export function ConceptsView({ id }: { id?: string }) {
   const { version } = useData();
   const [q, setQ] = useState("");
   const [status, setStatus] = useState("");
-  const [lang, setLang] = useState(() => localStorage.getItem("semion.lang") || "de");
+  const [lang, setLang] = useState(() => localStorage.getItem("semiom.lang") || "de");
   const [items, setItems] = useState<ConceptListItem[] | null>(null);
   const [total, setTotal] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const [creating, setCreating] = useState(false);
 
-  useEffect(() => localStorage.setItem("semion.lang", lang), [lang]);
+  useEffect(() => localStorage.setItem("semiom.lang", lang), [lang]);
   useEffect(() => {
     const t = setTimeout(() => {
       api
@@ -81,7 +81,7 @@ export function ConceptsView({ id }: { id?: string }) {
             </p>
             {items.length === 0 ? (
               <Empty title={q ? "Kein Konzept passt zur Suche." : "Noch keine Konzepte."}>
-                {q ? "Die Suche läuft über alle Benennungen in allen Sprachen." : "Importieren Sie eine Termbank, SEMION legt je Eintrag ein Konzept an."}
+                {q ? "Die Suche läuft über alle Benennungen in allen Sprachen." : "Importieren Sie eine Termbank, SEMIOM legt je Eintrag ein Konzept an."}
               </Empty>
             ) : (
               <ul className="concept-list">

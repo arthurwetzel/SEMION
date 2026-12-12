@@ -1,8 +1,8 @@
--- Semion: Bedeutungs-Ledger und Konzept-Projektionen (MVP Woche 1)
+-- Semiom: Bedeutungs-Ledger und Konzept-Projektionen (MVP Woche 1)
 --
 -- Grundsatz: Geschrieben wird ausschließlich in ledger_event. Alle anderen
 -- Tabellen sind Projektionen und lassen sich jederzeit aus dem Ledger neu
--- aufbauen (siehe semion.projections.rebuild_all).
+-- aufbauen (siehe semiom.projections.rebuild_all).
 
 CREATE EXTENSION IF NOT EXISTS vector;
 CREATE EXTENSION IF NOT EXISTS pg_trgm;

@@ -54,7 +54,7 @@ function pickDefinition(c: Concept, lang: string) {
 
 /**
  * Baut eine Antwortkarte. Bietet der Server die Antwortschicht (/ask) an, wird sie genutzt.
- * Sonst antwortet SEMION aus dem Konzeptkern: erkannte Konzepte, Definitionen mit Quelle,
+ * Sonst antwortet SEMIOM aus dem Konzeptkern: erkannte Konzepte, Definitionen mit Quelle,
  * Benennungen in der Sprache der Frage und das Prüfergebnis der Frage selbst.
  */
 export async function answerQuestion(question: string, preferLang: string | null): Promise<Answer> {

@@ -47,7 +47,7 @@ def migrate(conn: psycopg.Connection) -> list[str]:
             for r in conn.execute("SELECT name FROM schema_migration").fetchall()}
     applied: list[str] = []
     files = sorted(
-        (f for f in resources.files("semion.migrations").iterdir() if f.name.endswith(".sql")),
+        (f for f in resources.files("semiom.migrations").iterdir() if f.name.endswith(".sql")),
         key=lambda f: f.name,
     )
     for f in files:

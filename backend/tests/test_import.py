@@ -4,15 +4,15 @@ from pathlib import Path
 import pytest
 from openpyxl import Workbook
 
-from semion.concepts import DomainError
-from semion.importers.table import parse_csv, parse_rows
-from semion.importers.tbx import parse_tbx
+from semiom.concepts import DomainError
+from semiom.importers.table import parse_csv, parse_rows
+from semiom.importers.tbx import parse_tbx
 
 FIX = Path(__file__).parent / "fixtures"
 
 
 def H(tenant):
-    return {"X-Semion-Tenant": tenant, "X-Semion-User": "import-test"}
+    return {"X-Semiom-Tenant": tenant, "X-Semiom-User": "import-test"}
 
 
 def test_parse_tbx_basic():

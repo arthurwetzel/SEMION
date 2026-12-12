@@ -7,14 +7,14 @@ import { CONCEPT_STATUS, RISK, TERM_STATUS, langName } from "../lib/labels";
 export function Wordmark({ reversed = false, height = 22 }: { reversed?: boolean; height?: number }) {
   const ink = reversed ? "var(--on-deep)" : "var(--deep)";
   return (
-    <svg viewBox="-6 0 292 72" height={height} role="img" aria-label="SEMION" className="wordmark">
+    <svg viewBox="-6 0 296 72" height={height} role="img" aria-label="SEMIOM" className="wordmark">
       <g fill="none" stroke={ink} strokeWidth="7" strokeLinecap="round" strokeLinejoin="round">
         <path d="M32 22 A14 14 0 1 0 18 36 A14 14 0 1 1 4 50" />
         <path d="M78 8 H54 V64 H78 M54 36 H74" />
         <path d="M100 64 V8 L119 40 L138 8 V64" />
         <path d="M160 8 V64" />
         <ellipse cx="204" cy="36" rx="22" ry="28" />
-        <path d="M248 64 V8 L278 64 V8" />
+        <path d="M246 64 V8 L265 40 L284 8 V64" />
       </g>
       <circle cx="32" cy="22" r="5" fill="#F2A33A" />
       <circle cx="4" cy="50" r="5" fill="#F2A33A" />
@@ -24,7 +24,7 @@ export function Wordmark({ reversed = false, height = 22 }: { reversed?: boolean
 
 export function Mark({ size = 28, reversed = false }: { size?: number; reversed?: boolean }) {
   return (
-    <svg viewBox="0 0 64 72" width={size} height={(size * 72) / 64} role="img" aria-label="SEMION">
+    <svg viewBox="0 0 64 72" width={size} height={(size * 72) / 64} role="img" aria-label="SEMIOM">
       <g transform="translate(14 0)">
         <path
           d="M32 22 A14 14 0 1 0 18 36 A14 14 0 1 1 4 50"

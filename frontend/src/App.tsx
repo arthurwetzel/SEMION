@@ -23,13 +23,13 @@ const NAV: { route: Route; label: string; icon: string; key: string }[] = [
 
 function useTheme() {
   const [theme, setTheme] = useState<"light" | "dark">(() => {
-    const saved = localStorage.getItem("semion.theme");
+    const saved = localStorage.getItem("semiom.theme");
     if (saved === "light" || saved === "dark") return saved;
     return window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light";
   });
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
-    localStorage.setItem("semion.theme", theme);
+    localStorage.setItem("semiom.theme", theme);
   }, [theme]);
   return [theme, () => setTheme((t) => (t === "light" ? "dark" : "light"))] as const;
 }
@@ -69,7 +69,7 @@ export default function App() {
   const changeUser = () => {
     const next = window.prompt("Angemeldet als (wird bis zur Anmeldung per OIDC im Ledger als Akteur gebucht):", user);
     if (next && next.trim()) {
-      localStorage.setItem("semion.user", next.trim());
+      localStorage.setItem("semiom.user", next.trim());
       setUser(next.trim());
     }
   };
@@ -79,7 +79,7 @@ export default function App() {
       <DataCtx.Provider value={{ version, bump }}>
         <div className="shell">
           <aside className="side">
-            <a className="side-brand" href={href({ view: "ask" })} aria-label="SEMION Startseite">
+            <a className="side-brand" href={href({ view: "ask" })} aria-label="SEMIOM Startseite">
               <Wordmark reversed height={20} />
             </a>
             <button className="side-search" onClick={() => setPalette(true)}>

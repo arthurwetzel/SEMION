@@ -1,6 +1,6 @@
-# Semion
+# Semiom
 
-Semion ist ein multilinguales Knowledge-Management-System: das „Hirn“ eines Unternehmens, das Bedeutung statt Wörter speichert. Jeder Sachverhalt ist ein sprachneutrales **Konzept** mit freigegebenen Benennungen in allen Sprachen. Darauf setzen Antworten mit Quellen, Antwortprüfung und Schnittstellen für KI-Assistenten (MCP) auf.
+Semiom ist ein multilinguales Knowledge-Management-System: das „Hirn“ eines Unternehmens, das Bedeutung statt Wörter speichert. Jeder Sachverhalt ist ein sprachneutrales **Konzept** mit freigegebenen Benennungen in allen Sprachen. Darauf setzen Antworten mit Quellen, Antwortprüfung und Schnittstellen für KI-Assistenten (MCP) auf.
 
 Stand: **MVP Woche 1** – Bedeutungs-Ledger, Konzeptmodell, Import, REST-API.
 
@@ -8,7 +8,7 @@ Stand: **MVP Woche 1** – Bedeutungs-Ledger, Konzeptmodell, Import, REST-API.
 
 - **Sprachagnostisch.** Es gibt keine Quellsprache. Sprache (BCP 47, z. B. `de-CH`, `pt-BR`, `ar`) ist ein Attribut jeder Benennung.
 - **Bedeutungs-Ledger.** Geschrieben wird ausschließlich als Ereignis in die Tabelle `ledger_event` (append-only, per Trigger geschützt, Hash-Kette je Mandant). Alle anderen Tabellen sind Projektionen und lassen sich neu aufbauen.
-- **Zweizeitig.** Jedes Ereignis hat `valid_from` (fachlich gültig ab) und `recorded_at` (erfasst am). Damit beantwortet Semion: „Welche Benennung galt am 1. März 2025 in Frankreich – nach damaligem Wissensstand?“
+- **Zweizeitig.** Jedes Ereignis hat `valid_from` (fachlich gültig ab) und `recorded_at` (erfasst am). Damit beantwortet Semiom: „Welche Benennung galt am 1. März 2025 in Frankreich – nach damaligem Wissensstand?“
 - **Mensch entscheidet.** Importe und KI-Vorschläge landen als Entwurf; freigegeben wird durch Menschen, mit Begründung im Ledger.
 
 ## Schnell starten
@@ -26,7 +26,7 @@ cd frontend && npm install && npm run dev
 Beispiel:
 
 ```bash
-curl -X POST localhost:8000/concepts -H 'Content-Type: application/json' -H 'X-Semion-User: arthur' -d '{
+curl -X POST localhost:8000/concepts -H 'Content-Type: application/json' -H 'X-Semiom-User: arthur' -d '{
   "subject_field": "Druckgeräte",
   "terms": [
     {"lang": "de", "text": "Sicherheitsventil", "status": "preferred"},
@@ -42,7 +42,7 @@ curl -F file=@termbank.tbx localhost:8000/import
 
 ## Oberfläche
 
-React + TypeScript + Vite, gestaltet nach dem SEMION-Designsystem (`frontend/src/styles/tokens.css`, helles und dunkles Thema). Schriften liegen lokal im Bundle (kein Abruf bei Google Fonts).
+React + TypeScript + Vite, gestaltet nach dem SEMIOM-Designsystem (`frontend/src/styles/tokens.css`, helles und dunkles Thema). Schriften liegen lokal im Bundle (kein Abruf bei Google Fonts).
 
 | Ansicht | Inhalt |
 |---|---|
@@ -73,7 +73,7 @@ Dazu: Befehlspalette (⌘K / Strg+K), Ledger-Status, Akteur-Wechsel, RTL-fähige
 | `POST /import` | TBX (2008 und 2019), Excel, CSV |
 | `GET /ledger/head`, `GET /ledger/verify` | Ledger-Stand und Prüfung der Hash-Kette |
 
-Mandant und Nutzer kommen bis zur OIDC-Anbindung (Produkt 1.0) aus den Headern `X-Semion-Tenant` und `X-Semion-User`. Die API ist deshalb in Docker Compose nur an `127.0.0.1` gebunden.
+Mandant und Nutzer kommen bis zur OIDC-Anbindung (Produkt 1.0) aus den Headern `X-Semiom-Tenant` und `X-Semiom-User`. Die API ist deshalb in Docker Compose nur an `127.0.0.1` gebunden.
 
 ## Excel- und CSV-Format
 
@@ -84,7 +84,7 @@ Erste Zeile = Spaltenköpfe: `id`, `Sachgebiet`, `Notiz`, Sprachspalten wie `de`
 ```bash
 cd backend
 pip install -e ".[dev]"
-export SEMION_TEST_ADMIN_URL=postgresql://postgres:postgres@localhost:5432/postgres  # Postgres mit pgvector
+export SEMIOM_TEST_ADMIN_URL=postgresql://postgres:postgres@localhost:5432/postgres  # Postgres mit pgvector
 pytest
 ```
 

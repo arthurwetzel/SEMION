@@ -11,7 +11,7 @@ const EXAMPLES = [
   { q: "Que contient la notice d'utilisation ?", lang: "fr" },
 ];
 
-const RECENT_KEY = "semion.recent";
+const RECENT_KEY = "semiom.recent";
 
 export function AskView({ initial }: { initial?: string }) {
   const [q, setQ] = useState(initial ?? "");
@@ -62,7 +62,7 @@ export function AskView({ initial }: { initial?: string }) {
               <br />
               <span className="accent">mit einer Bedeutung.</span>
             </h1>
-            <p className="lead">Fragen Sie in Ihrer Sprache. SEMION antwortet mit freigegebenen Benennungen, nennt die Quelle und prüft die Terminologie.</p>
+            <p className="lead">Fragen Sie in Ihrer Sprache. SEMIOM antwortet mit freigegebenen Benennungen, nennt die Quelle und prüft die Terminologie.</p>
           </>
         )}
         <form
@@ -151,7 +151,7 @@ function AnswerCard({ a, onNew }: { a: Answer; onNew: () => void }) {
   const rtl = isRtl(a.lang);
   if (a.mode === "concept-core" && a.concepts.length === 0) {
     return (
-      <Empty title="Zu dieser Frage kennt SEMION noch kein Konzept." action={<a className="sm-btn sm-btn-secondary" href={href({ view: "concepts" })}>Konzepte ansehen</a>}>
+      <Empty title="Zu dieser Frage kennt SEMIOM noch kein Konzept." action={<a className="sm-btn sm-btn-secondary" href={href({ view: "concepts" })}>Konzepte ansehen</a>}>
         Die Frage enthält keine Benennung aus der freigegebenen Terminologie. Legen Sie ein Konzept an oder importieren Sie eine Termbank.
       </Empty>
     );

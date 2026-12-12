@@ -1,6 +1,6 @@
 """Testumgebung: eine frische Datenbank je Testlauf.
 
-SEMION_TEST_ADMIN_URL zeigt auf eine Postgres-Instanz mit pgvector, in der eine
+SEMIOM_TEST_ADMIN_URL zeigt auf eine Postgres-Instanz mit pgvector, in der eine
 Datenbank angelegt und gelöscht werden darf.
 """
 
@@ -14,7 +14,7 @@ import pytest
 from psycopg.conninfo import make_conninfo
 from psycopg.rows import dict_row
 
-ADMIN_URL = os.environ.get("SEMION_TEST_ADMIN_URL", "postgresql://postgres@localhost:5432/postgres")
+ADMIN_URL = os.environ.get("SEMIOM_TEST_ADMIN_URL", "postgresql://postgres@localhost:5432/postgres")
 
 
 def _url_for(dbname: str) -> str:
@@ -23,12 +23,12 @@ def _url_for(dbname: str) -> str:
 
 @pytest.fixture(scope="session")
 def database_url():
-    name = f"semion_test_{uuid.uuid4().hex[:8]}"
+    name = f"semiom_test_{uuid.uuid4().hex[:8]}"
     with psycopg.connect(ADMIN_URL, autocommit=True) as admin:
         admin.execute(f'CREATE DATABASE "{name}"')
     url = _url_for(name)
-    os.environ["SEMION_DATABASE_URL"] = url
-    from semion import db
+    os.environ["SEMIOM_DATABASE_URL"] = url
+    from semiom import db
 
     with psycopg.connect(url, row_factory=dict_row) as conn:
         db.migrate(conn)
@@ -54,7 +54,7 @@ def tenant():
 def client(database_url):
     from fastapi.testclient import TestClient
 
-    from semion.api.main import app
+    from semiom.api.main import app
 
     with TestClient(app) as c:
         yield c

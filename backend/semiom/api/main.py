@@ -1,4 +1,4 @@
-"""REST-API von Semion (MVP Woche 1): Konzepte, Benennungen, Ledger, Importe."""
+"""REST-API von Semiom (MVP Woche 1): Konzepte, Benennungen, Ledger, Importe."""
 
 from __future__ import annotations
 
@@ -32,7 +32,7 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(
-    title="Semion API",
+    title="Semiom API",
     version="0.1.0",
     description="Multilinguales Knowledge-Management-System: Konzepte, Benennungen und Bedeutungs-Ledger.",
     lifespan=lifespan,
@@ -54,13 +54,13 @@ def get_conn():
         yield conn
 
 
-def get_tenant(x_semion_tenant: Annotated[str | None, Header()] = None) -> str:
+def get_tenant(x_semiom_tenant: Annotated[str | None, Header()] = None) -> str:
     # Authentifizierung (OIDC) folgt zu Produkt 1.0; bis dahin Mandant per Header.
-    return (x_semion_tenant or get_settings().default_tenant).strip()
+    return (x_semiom_tenant or get_settings().default_tenant).strip()
 
 
-def get_actor(x_semion_user: Annotated[str | None, Header()] = None) -> str:
-    return (x_semion_user or "anonymous").strip()
+def get_actor(x_semiom_user: Annotated[str | None, Header()] = None) -> str:
+    return (x_semiom_user or "anonymous").strip()
 
 
 Conn = Annotated[psycopg.Connection, Depends(get_conn)]
