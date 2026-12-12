@@ -16,7 +16,7 @@ export function Passport({ id, compact = false, onChanged }: { id: string; compa
   const [error, setError] = useState<string | null>(null);
   const [validAt, setValidAt] = useState("");
   const [relLabels, setRelLabels] = useState<Record<string, string>>({});
-  const lang = localStorage.getItem("semion.lang") || "de";
+  const lang = localStorage.getItem("semiom.lang") || "de";
 
   const load = useCallback(() => {
     const iso = validAt ? new Date(validAt + "T23:59:59").toISOString() : undefined;
@@ -391,7 +391,7 @@ function AddRelation({ selfId, onAdd }: { selfId: string; onAdd: (type: string, 
   const [hits, setHits] = useState<{ id: string; label: string | null }[]>([]);
   useEffect(() => {
     if (!q.trim()) return setHits([]);
-    const t = setTimeout(() => api.list({ q, limit: 6, lang: localStorage.getItem("semion.lang") || "de" }).then((r) => setHits(r.items.filter((i) => i.id !== selfId))), 150);
+    const t = setTimeout(() => api.list({ q, limit: 6, lang: localStorage.getItem("semiom.lang") || "de" }).then((r) => setHits(r.items.filter((i) => i.id !== selfId))), 150);
     return () => clearTimeout(t);
   }, [q, selfId]);
   if (!open)

@@ -24,7 +24,7 @@ export function CommandPalette({ onClose }: { onClose: () => void }) {
   const [q, setQ] = useState("");
   const [concepts, setConcepts] = useState<ConceptListItem[]>([]);
   const [idx, setIdx] = useState(0);
-  const lang = localStorage.getItem("semion.lang") || "de";
+  const lang = localStorage.getItem("semiom.lang") || "de";
 
   useEffect(() => {
     if (!q.trim()) {

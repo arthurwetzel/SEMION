@@ -38,7 +38,7 @@ export function ImportView() {
         <div>
           <p className="eyebrow">Wissen verbinden</p>
           <h1 className="h1">Termbank importieren</h1>
-          <p className="lead-s">SEMION legt je Eintrag ein Konzept mit allen Sprachfassungen an. Jeder Import wird im Ledger gebucht.</p>
+          <p className="lead-s">SEMIOM legt je Eintrag ein Konzept mit allen Sprachfassungen an. Jeder Import wird im Ledger gebucht.</p>
         </div>
       </header>
 

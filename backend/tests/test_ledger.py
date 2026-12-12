@@ -3,8 +3,8 @@ from datetime import datetime, timedelta, timezone
 import psycopg
 import pytest
 
-from semion import concepts, ledger, projections
-from semion.ledger import Event
+from semiom import concepts, ledger, projections
+from semiom.ledger import Event
 
 
 def _create(conn, tenant, **kw):

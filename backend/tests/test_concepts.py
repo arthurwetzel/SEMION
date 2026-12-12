@@ -1,6 +1,6 @@
 import pytest
 
-from semion.concepts import DomainError, normalize_lang
+from semiom.concepts import DomainError, normalize_lang
 
 
 @pytest.mark.parametrize("raw,expected", [
@@ -18,7 +18,7 @@ def test_normalize_lang_rejects(raw):
 
 
 def H(tenant, user="kurator"):
-    return {"X-Semion-Tenant": tenant, "X-Semion-User": user}
+    return {"X-Semiom-Tenant": tenant, "X-Semiom-User": user}
 
 
 def test_concept_lifecycle_via_api(client, tenant):

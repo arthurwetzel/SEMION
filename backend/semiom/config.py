@@ -15,7 +15,7 @@ class Settings:
 def get_settings() -> Settings:
     return Settings(
         database_url=os.environ.get(
-            "SEMION_DATABASE_URL", "postgresql://semion:semion@localhost:5432/semion"
+            "SEMIOM_DATABASE_URL", "postgresql://semiom:semiom@localhost:5432/semiom"
         ),
-        default_tenant=os.environ.get("SEMION_DEFAULT_TENANT", "default"),
+        default_tenant=os.environ.get("SEMIOM_DEFAULT_TENANT", "default"),
     )

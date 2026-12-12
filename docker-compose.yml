@@ -3,13 +3,13 @@ services:
   db:
     image: pgvector/pgvector:pg16
     environment:
-      POSTGRES_USER: semion
-      POSTGRES_PASSWORD: ${SEMION_DB_PASSWORD:-semion}
-      POSTGRES_DB: semion
+      POSTGRES_USER: semiom
+      POSTGRES_PASSWORD: ${SEMIOM_DB_PASSWORD:-semiom}
+      POSTGRES_DB: semiom
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U semion"]
+      test: ["CMD-SHELL", "pg_isready -U semiom"]
       interval: 5s
       retries: 10
     ports:
@@ -18,7 +18,7 @@ services:
   api:
     build: ./backend
     environment:
-      SEMION_DATABASE_URL: postgresql://semion:${SEMION_DB_PASSWORD:-semion}@db:5432/semion
+      SEMIOM_DATABASE_URL: postgresql://semiom:${SEMIOM_DB_PASSWORD:-semiom}@db:5432/semiom
     depends_on:
       db:
         condition: service_healthy

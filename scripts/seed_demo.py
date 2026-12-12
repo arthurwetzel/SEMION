@@ -19,7 +19,7 @@ def call(method: str, path: str, body: dict | None = None, user: str = "import")
         BASE + path,
         method=method,
         data=json.dumps(body).encode() if body is not None else None,
-        headers={"Content-Type": "application/json", "X-Semion-User": user},
+        headers={"Content-Type": "application/json", "X-Semiom-User": user},
     )
     with urllib.request.urlopen(req) as r:
         return json.loads(r.read() or b"{}")

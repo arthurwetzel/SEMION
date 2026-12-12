@@ -35,7 +35,7 @@ export function InboxView() {
 
   useEffect(() => {
     api
-      .list({ status: "draft", lang: localStorage.getItem("semion.lang") || "de" })
+      .list({ status: "draft", lang: localStorage.getItem("semiom.lang") || "de" })
       .then(async (r) => {
         const withOrigin = await Promise.all(
           r.items.map((it) =>

@@ -89,7 +89,7 @@ export class ApiError extends Error {
 }
 
 export function currentUser(): string {
-  return localStorage.getItem("semion.user") || "kurator";
+  return localStorage.getItem("semiom.user") || "kurator";
 }
 
 async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
@@ -97,7 +97,7 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   try {
     res = await fetch(BASE + path, {
       ...init,
-      headers: { "X-Semion-User": currentUser(), ...(init.headers as Record<string, string> | undefined) },
+      headers: { "X-Semiom-User": currentUser(), ...(init.headers as Record<string, string> | undefined) },
     });
   } catch {
     throw new ApiError("Der Server ist nicht erreichbar.", 0);

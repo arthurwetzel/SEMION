@@ -6,7 +6,7 @@ export default defineConfig({
   server: {
     proxy: {
       "/api": {
-        target: process.env.SEMION_API ?? "http://localhost:8000",
+        target: process.env.SEMIOM_API ?? "http://localhost:8000",
         rewrite: (p) => p.replace(/^\/api/, ""),
       },
     },

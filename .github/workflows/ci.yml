@@ -26,4 +26,4 @@ jobs:
       - run: pip install -e ".[dev]"
       - run: pytest -q
         env:
-          SEMION_TEST_ADMIN_URL: postgresql://postgres:postgres@localhost:5432/postgres
+          SEMIOM_TEST_ADMIN_URL: postgresql://postgres:postgres@localhost:5432/postgres
